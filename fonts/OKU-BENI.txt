@@ -1,0 +1,7 @@
+Bu klasör projede kullanılan yerel font dosyaları içindir.
+
+Projede şu an yerel font dosyası yoktur:
+- Jaldi (400 ve 700): Google Fonts üzerinden yüklenir (HTML head içindeki <link>).
+  Yerel kullanmak için Jaldi-Regular.ttf ve Jaldi-Bold.ttf dosyalarını buraya koyup
+  css/style.css içine @font-face ekleyebilirsiniz.
+- Impact ve Arial: sistem fontlarıdır, dosya gerektirmez.

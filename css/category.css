@@ -1,0 +1,93 @@
+/* =========================================================
+   KATEGORİ SAYFALARI (Kadın / Erkek / Çocuk)
+   Header, footer, renk ve fontlar css/style.css'ten gelir.
+   Ölçüler 1920px tasarım tuvaline göredir; y değerleri bölümün üstüne göre verilmiştir.
+   ========================================================= */
+
+.cat-top { position: relative; height: 167px; z-index: 40; background: #fff; }       /* y:45 → 212 */
+.cat-top .site-header { top: 0; }
+.nav__link.is-active--menu::after { left: -18px; right: auto; width: 80px; top: 78px; } /* aktif kategori çizgisi */
+
+.cat-page > section { position: relative; overflow: hidden; }
+.cat-page > .cat-hero { overflow: hidden; }
+
+/* ---------- Hero ---------- */
+.cat-hero { height: 800px; }                                                          /* y:212 → 1012 */
+.cat-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.cat-hero .container { position: absolute; left: 50%; margin-left: -810px; top: 0; }
+.cat-eyebrow { position: absolute; left: 0; font-size: 20px; line-height: 24px; letter-spacing: 4px; color: #fff; white-space: nowrap; }
+.cat-eyebrow-line { position: absolute; left: 190px; width: 125px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #fff 35%, #fff 65%, rgba(255,255,255,0) 100%); }
+.cat-hero__title { position: absolute; left: -3px; font-family: var(--font-impact); font-size: 92px; line-height: 100px; font-weight: normal; color: #fff; white-space: nowrap; }
+.cat-hero__title .dark { color: #000; }
+.cat-hero__btn { position: absolute; left: 2px; width: 178px; height: 40px; font-size: 16px; border-radius: 20px; }
+
+.cat-hero--kadin .cat-eyebrow { top: 164px; }
+.cat-hero--kadin .cat-eyebrow-line { top: 175px; }
+.cat-hero--kadin .cat-hero__title { top: 225px; }
+.cat-hero--kadin .cat-hero__btn { top: 465px; }
+.cat-hero--erkek .cat-eyebrow, .cat-hero--cocuk .cat-eyebrow { top: 116px; }
+.cat-hero--erkek .cat-eyebrow-line, .cat-hero--cocuk .cat-eyebrow-line { top: 127px; }
+.cat-hero--erkek .cat-hero__title, .cat-hero--cocuk .cat-hero__title { top: 175px; }
+.cat-hero--erkek .cat-hero__btn, .cat-hero--cocuk .cat-hero__btn { top: 519px; }
+
+/* ---------- Daireler + Öne çıkan ürünler ---------- */
+.cat-body { height: 1288px; }                                                         /* y:1012 → 2300 */
+.cat-body .container { height: 100%; }
+.c-circle { position: absolute; top: 90px; width: 300px; text-align: center; }
+.c-circle img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; }
+.c-circle span { position: absolute; left: 0; right: 0; top: 315px; font-size: 24px; line-height: 28px; font-weight: bold; }
+.c-circle:nth-child(1) { left: 0; } .c-circle:nth-child(2) { left: 440px; }
+.c-circle:nth-child(3) { left: 880px; } .c-circle:nth-child(4) { left: 1320px; }
+.c-circle:hover span { color: var(--blue); }
+
+.cat-section-title { position: absolute; left: -2px; top: 577.7px; font-family: var(--font-impact); font-size: 61px; line-height: 64px; font-weight: normal; color: var(--ink); white-space: nowrap; }
+
+.c-products { position: absolute; left: 0; top: 716px; width: 1620px; height: 460px; }
+.c-product { position: absolute; top: 0; width: 320px; }
+/* ürün kolon konumları tasarımdan ölçüldü (sayfaya göre 1-2 px farklı) */
+.c-products--kadin .c-product:nth-child(1) { left: 0; }   .c-products--kadin .c-product:nth-child(2) { left: 434px; }
+.c-products--kadin .c-product:nth-child(3) { left: 868px; } .c-products--kadin .c-product:nth-child(4) { left: 1302px; }
+.c-products--erkek .c-product:nth-child(1) { left: 4px; }   .c-products--erkek .c-product:nth-child(2) { left: 436px; }
+.c-products--erkek .c-product:nth-child(3) { left: 868px; } .c-products--erkek .c-product:nth-child(4) { left: 1300px; }
+.c-products--cocuk .c-product:nth-child(1) { left: 0; }   .c-products--cocuk .c-product:nth-child(2) { left: 432px; }
+.c-products--cocuk .c-product:nth-child(3) { left: 864px; } .c-products--cocuk .c-product:nth-child(4) { left: 1296px; }
+.c-product__img { display: block; width: 320px; height: 335px; }
+.c-product__img img { width: 100%; height: 100%; object-fit: cover; }
+.c-product__name { position: absolute; left: 0; top: 338px; font-size: 16px; line-height: 24px; font-weight: bold; white-space: nowrap; }
+.c-product__fav { position: absolute; right: -2px; top: 338px; width: 24px; height: 24px; }
+.c-product__fav img { width: 23px; height: 22px; }
+.c-product__fav:hover img { opacity: .6; }
+.c-product__type { position: absolute; left: 0; top: 368px; font-size: 15px; line-height: 24px; color: var(--gray-text); white-space: nowrap; }
+.c-product__price { position: absolute; left: 0; top: 401px; font-size: 16px; line-height: 24px; font-weight: bold; }
+.c-product__colors { position: absolute; left: 0; top: 431px; display: flex; gap: 5px; }
+.c-product__colors li { width: 18px; height: 18px; border-radius: 50%; }
+
+/* ---------- Koleksiyon bandı ---------- */
+.cat-band { height: 446px; }                                                          /* y:2300 → 2746 */
+.cat-band__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.cat-band .container { position: absolute; left: 50%; margin-left: -810px; top: 0; }
+.cat-band__title { position: absolute; font-family: var(--font-impact); font-size: 36px; line-height: 40px; font-weight: normal; color: #fff; white-space: nowrap; }
+.cat-band__btn { position: absolute; width: 135px; height: 35px; font-size: 15px; border-radius: 18px; }
+.cat-band--kadin .cat-band__title { left: 34px; top: 109.6px; }
+.cat-band--kadin .cat-band__btn { left: 36px; top: 183px; }
+.cat-band--erkek .cat-band__title { left: 54px; top: 154.6px; }
+.cat-band--erkek .cat-band__btn { left: 53px; top: 247px; }
+.cat-band--cocuk .cat-band__title { left: 4px; top: 245.6px; }
+.cat-band--cocuk .cat-band__btn { left: 3px; top: 337px; }
+
+/* ---------- Alt kategori kartları ---------- */
+.cat-cards { height: 738px; }                                                         /* y:2746 → footer (sayfaya göre 3474-3487) */
+.cat-cards .container { height: 100%; }
+.c-card { position: absolute; top: 123px; width: 500px; height: 500px; border-radius: 40px; overflow: hidden; display: block; }
+.c-card:nth-child(1) { left: 0; } .c-card:nth-child(2) { left: 560px; } .c-card:nth-child(3) { left: 1120px; }
+.c-card > img { width: 100%; height: 100%; object-fit: cover; }
+.c-card__label { position: absolute; left: 38px; bottom: 28px; z-index: 2; font-size: 16px; line-height: 20px; font-weight: bold; color: #000; }
+.c-card:hover .c-card__label { color: var(--blue); }
+
+/* ---------- Footer (üstü kategori sayfalarında 3472'den başlar) ---------- */
+.cat-footer-spacer { display: none; }
+
+/* Sayfaya göre footer başlangıcı (tasarımda: Kadın 3484, Erkek 3487, Çocuk 3474; sayfa toplam 4000) */
+.page-kadin .cat-cards { height: 738px; } .page-kadin .footer { height: 516px; }
+.page-erkek .cat-cards { height: 741px; } .page-erkek .footer { height: 513px; }
+.page-cocuk .cat-cards { height: 728px; } .page-cocuk .footer { height: 526px; }

@@ -1,0 +1,248 @@
+/* =========================================================
+   NIKE TÜRKİYE – ANA SAYFA
+   Tasarım tuvali: 1920px genişlik. Tüm ölçüler tasarımdaki piksel değerleridir.
+   .container = 1620px (tasarımda x:150 → x:1770 arası), absolute öğelerin
+   left/top değerleri bu kutuya göre verilmiştir.
+   ========================================================= */
+
+:root {
+  --blue: #0091FF;          /* vurgu rengi */
+  --black: #000;
+  --white: #fff;
+  --ink: #212224;           /* "TARZINI YANSIT" başlık rengi */
+  --gray-text: #757575;     /* ürün alt başlığı */
+  --gray-link: #4d4d4d;     /* "Tümünü Gör" */
+  --pill: #e7e7e7;          /* arama kutusu */
+
+  --font-impact: Impact, Haettenschweiler, "Arial Narrow Bold", Anton, sans-serif;
+  --font-jaldi: "Jaldi", "Trebuchet MS", Arial, sans-serif;
+  --font-arial: Arial, Helvetica, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-y: scroll; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-arial);
+  color: var(--black);
+  background: var(--white);
+  min-width: 1920px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; border: 0; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4, p { margin: 0; font-weight: normal; }
+button { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
+
+.container { position: relative; width: 1620px; margin: 0 auto; height: 100%; }
+.page > section { position: relative; overflow: hidden; }
+
+/* ---------- Ortak parçalar ---------- */
+.accent { color: var(--blue); }
+
+.eyebrow { position: absolute; font-weight: bold; color: var(--blue); white-space: nowrap; }
+.eyebrow-line {
+  position: absolute; height: 2px;
+  background: linear-gradient(90deg, rgba(0,145,255,0) 0%, var(--blue) 35%, var(--blue) 65%, rgba(0,145,255,0) 100%);
+}
+
+.btn {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  height: 60px; border-radius: 30px; font-size: 18px; border: 2px solid var(--blue);
+  transition: background-color .2s, color .2s;
+}
+.btn--filled { background: var(--blue); color: var(--white); }
+.btn--filled:hover { background: var(--white); color: var(--blue); }
+.btn--outline { background: var(--white); color: var(--blue); }
+.btn--outline:hover { background: var(--blue); color: var(--white); }
+
+/* ---------- Üst bar ---------- */
+.topbar { height: 45px; background: #000; color: #fff; font-family: var(--font-jaldi); font-size: 17px; }
+.topbar__jordan { position: absolute; left: 0.5px; top: 10px; }
+.topbar__jordan img { width: 27.5px; height: 26px; }
+.topbar__links { position: absolute; right: 8px; top: 0; height: 45px; display: flex; align-items: center; }
+.topbar__links li { padding: 0 17px; line-height: 31px; }
+.topbar__links li + li { border-left: 1px solid rgba(255,255,255,.85); }
+.topbar__links li:last-child { padding-right: 0; }
+.topbar__links a:hover { text-decoration: underline; }
+
+/* ---------- Hero + Header ---------- */
+.hero { height: 849px; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+.site-header { position: absolute; top: 0; left: 0; right: 0; height: 118px; z-index: 20; font-family: var(--font-jaldi); }
+/* Header içindeki öğeler, mega menünün tam genişlik açılabilmesi için doğrudan header'a göre konumlanır (50% - 810px = container başlangıcı) */
+.site-header .container { position: static; width: auto; height: auto; }
+.site-header__logo { position: absolute; left: calc(50% - 810px + 1.5px); top: 37.5px; }
+.site-header__logo img { width: 113.5px; height: 42px; margin: -.5px 0 0 -.5px; }
+
+.nav { margin-left: calc(50% - 810px + 136px); height: 118px; }   /* x:286 */
+.nav__list { display: flex; height: 118px; }
+.nav__item { height: 118px; position: static; }
+.nav__link { display: flex; align-items: center; height: 118px; font-size: 20px; line-height: 1; color: #000; white-space: nowrap; position: relative; }
+.nav__item--home { width: 127px; }
+.nav__item--home .nav__link { justify-content: center; }
+.nav__link.is-active::after {                       /* "Ana Sayfa" altındaki mavi çizgi */
+  content: ""; position: absolute; left: 0; right: 0; top: 83px; height: 2px;
+  background: linear-gradient(90deg, rgba(0,145,255,0) 0%, var(--blue) 30%, var(--blue) 70%, rgba(0,145,255,0) 100%);
+}
+.nav__item--kadin { margin-left: 35px; width: 104px; }      /* x:448 */
+.nav__item--erkek { width: 104px; }                         /* x:552 */
+.nav__item--cocuk { width: 110px; }                         /* x:656 */
+.nav__item--koleksiyonlar { width: 165px; }                 /* x:766 */
+.nav__item--hakkimizda { width: 120px; }                    /* x:931 */
+.nav__chevron { width: 13px; height: 9px; margin: 2px 0 0 9px; }
+.nav__link:hover { color: var(--blue); }
+
+/* Arama + ikonlar */
+.search { position: absolute; left: calc(50% - 810px + 1229px); top: 37px; width: 249px; height: 41px; margin: 0; background: var(--pill); border-radius: 21px; }
+.search__icon { position: absolute; left: 9px; top: 8px; width: 26.5px; height: 24.5px; }
+.search input {
+  position: absolute; left: 42px; top: 0; width: 190px; height: 41px; border: 0; outline: 0; background: transparent;
+  font-family: var(--font-jaldi); font-size: 20px; color: #000;
+}
+.search input::placeholder { color: #5c5c5c; opacity: 1; }
+.hicon { position: absolute; display: block; }
+.hicon img { width: 100%; height: 100%; }
+.hicon--user  { left: calc(50% - 810px + 1499.5px); top: 46.5px; width: 25.5px; height: 27px; }
+.hicon--heart { left: calc(50% - 810px + 1544px);   top: 48.5px; width: 26.5px; height: 25px; }
+.hicon--cart  { left: calc(50% - 810px + 1587.5px); top: 46.5px; width: 25.5px; height: 27px; }
+
+/* Mega menüler (üzerine gelince açılır) */
+.mega {
+  position: absolute; left: 0; right: 0; top: 118px; z-index: 30;
+  background: #fff; min-height: 427px;
+  display: none; justify-content: center;
+}
+.has-menu:hover > .mega, .has-menu:focus-within > .mega { display: flex; }
+.has-menu:hover > .nav__link { color: var(--blue); }
+.mega { justify-content: flex-start; }
+.mega__inner { display: flex; padding-top: 70px; padding-left: calc(50% - 960px + var(--mx, 436px)); }
+/* Sütun genişlikleri tasarımdaki sütun başlangıçlarına göre sabitlenmiştir (font farkından etkilenmez) */
+.nav__item--kadin .mega__inner { --mx: 436px; }
+.nav__item--kadin .mega__col:nth-child(1) { width: 306px; }
+.nav__item--kadin .mega__col:nth-child(2) { width: 271px; }
+.nav__item--kadin .mega__col:nth-child(3) { width: 316px; }
+.nav__item--erkek .mega__inner { --mx: 415px; }
+.nav__item--erkek .mega__col:nth-child(1) { width: 294px; }
+.nav__item--erkek .mega__col:nth-child(2) { width: 292px; }
+.nav__item--erkek .mega__col:nth-child(3) { width: 341px; }
+.nav__item--cocuk .mega__inner { --mx: 441px; }
+.nav__item--cocuk .mega__col:nth-child(1) { width: 250px; }
+.nav__item--cocuk .mega__col:nth-child(2) { width: 185px; }
+.nav__item--cocuk .mega__col:nth-child(3) { width: 297px; }
+.nav__item--cocuk .mega__col:nth-child(4) { width: 223px; }
+.mega__col h3 { font-family: var(--font-jaldi); font-size: 16px; font-weight: 400; color: #202020; line-height: 28px; margin-bottom: 25px; white-space: nowrap; }
+.mega__col li a { display: block; font-family: var(--font-jaldi); font-size: 15px; line-height: 26.4px; color: #878787; white-space: nowrap; }
+.mega__col li a:hover { color: #000; }
+
+/* Hero içeriği */
+.hero__content { position: absolute; left: 50%; margin-left: -810px; top: 0; }
+.eyebrow--hero { left: 0; top: 200px; font-size: 18px; line-height: 24px; }
+.eyebrow-line--hero { left: 165px; top: 210px; width: 241px; }
+.hero__title { position: absolute; left: -1px; top: 252px; font-family: var(--font-impact); font-size: 128px; line-height: 122px; font-weight: normal; color: #000; letter-spacing: 0; }
+.hero__text { position: absolute; left: 0; top: 530px; font-size: 20px; line-height: 33.6px; color: #000; white-space: nowrap; }
+.hero__btn1 { left: 0; top: 703px; width: 250px; }
+.hero__btn2 { left: 273px; top: 703px; width: 251px; }
+.hero__arrows { position: absolute; left: 1616px; top: 679px; }
+.hero__arrow { position: absolute; top: 0; }
+.hero__arrow img { width: 36px; height: 16px; }
+.hero__arrow--prev { left: 0; top: 5px; }
+.hero__arrow--next { left: 47px; top: 4px; }
+
+/* ---------- P-6000 banner ---------- */
+.banner-p6000 { height: 668px; }
+.banner-p6000__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.banner-p6000__title { position: absolute; left: -3px; top: 268.4px; font-family: var(--font-impact); font-size: 64px; line-height: 64px; color: #fff; white-space: nowrap; }
+.banner-p6000__text { position: absolute; left: -3px; top: 368px; font-size: 22px; line-height: 34px; color: #fff; white-space: nowrap; }
+.banner-p6000__btn { left: -3px; top: 464px; width: 164px; height: 38px; font-size: 18px; border-radius: 19px; }
+
+/* ---------- Koleksiyonlar ---------- */
+.collections { height: 762px; }
+.collections__paint { position: absolute; right: 0; top: 0; width: 290px; height: 338px; }
+.eyebrow--collections { left: 0; top: 55px; font-size: 20px; line-height: 24px; }
+.eyebrow-line--collections { left: 202px; top: 67px; width: 203px; }
+.collections__title { position: absolute; left: -2px; top: 105.4px; font-family: var(--font-impact); font-size: 64px; line-height: 64px; color: var(--ink); white-space: nowrap; }
+.collections__all { position: absolute; left: 1385px; top: 145px; display: flex; align-items: center; font-size: 16px; line-height: 24px; color: var(--gray-link); }
+.collections__all img { width: 27.5px; height: 16px; margin-left: 9px; }
+.collections__all:hover { color: var(--blue); }
+
+.carousel-btn { position: absolute; top: 354px; width: 52px; height: 52px; }
+.carousel-btn img { width: 52px; height: 52px; }
+.carousel-btn--prev { left: -0.5px; }
+.carousel-btn--next { left: 1567.5px; }
+
+.products { position: absolute; left: 0; top: 218px; width: 1620px; height: 460px; }
+.product { position: absolute; top: 0; }
+.product--1 { left: 137px;  width: 316px; }   /* x:287 */
+.product--2 { left: 473px;  width: 318px; }   /* x:623 */
+.product--3 { left: 811px;  width: 331px; }   /* x:961 */
+.product--4 { left: 1167px; width: 316px; }   /* x:1317 */
+.product__img { display: block; width: 100%; height: 336px; }
+.product__img img { width: 100%; height: 100%; }
+.product__name { position: absolute; left: 0; top: 343px; font-size: 16px; line-height: 24px; font-weight: bold; white-space: nowrap; }
+.product__fav { position: absolute; right: -2px; top: 343px; width: 24px; height: 24px; }
+.product__fav img { width: 23px; height: 22px; }
+.product__fav:hover img { opacity: .6; }
+.product__type { position: absolute; left: 0; top: 373px; font-size: 15px; line-height: 24px; color: var(--gray-text); white-space: nowrap; }
+.product__price { position: absolute; left: 0; top: 406px; font-size: 16px; line-height: 24px; font-weight: bold; }
+.product__colors { position: absolute; left: 0; top: 436px; display: flex; gap: 5px; }
+.product__colors li { width: 18px; height: 18px; border-radius: 50%; }
+.product__colors li.is-white { background: #fff; border: 1.5px solid #000; }
+
+/* ---------- Kategori kartları ---------- */
+.categories { height: 667px; }
+.categories__paint { position: absolute; right: 0; bottom: 0; width: 740px; height: 201px; }
+.cat { position: absolute; top: 0; display: block; height: 549px; border-radius: 60px 60px 60px 0; overflow: hidden; }
+.cat > img { width: 100%; height: 100%; }
+.cat--kadin { left: -2px;  width: 515px; }    /* x:148 */
+.cat--erkek { left: 539px; width: 530px; }    /* x:689 */
+.cat--cocuk { left: 1096px; width: 527px; }   /* x:1246 */
+.cat__label { position: absolute; top: 486px; height: 40px; display: flex; align-items: center; font-family: var(--font-impact); font-size: 32px; line-height: 40px; color: #000; }
+.cat__label img { width: 32px; height: 16.5px; margin-left: 14px; }
+.cat--kadin .cat__label { left: 31.5px; }
+.cat--erkek .cat__label { left: 29.5px; }
+.cat--cocuk .cat__label { left: 24px; }
+.cat:hover .cat__label img { transform: translateX(4px); }
+.cat__label img { transition: transform .2s; }
+
+/* ---------- Bir Efsanenin Doğuşu ---------- */
+.legend { height: 498px; }
+.legend__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.legend__title { position: absolute; left: 392px; top: 101.4px; font-family: var(--font-impact); font-size: 64px; line-height: 64px; color: #000; white-space: nowrap; }
+.legend__lead { position: absolute; left: 402px; top: 272px; font-size: 22px; line-height: 28px; font-weight: bold; white-space: nowrap; }
+.legend__text { position: absolute; left: 402px; top: 303px; font-size: 22px; line-height: 35.5px; white-space: nowrap; }
+.legend__link { position: absolute; left: 398px; top: 414px; display: flex; align-items: center; font-size: 22px; line-height: 28px; }
+.legend__link img { width: 40px; height: 16px; margin-left: 10px; transition: transform .2s; }
+.legend__link:hover img { transform: translateX(4px); }
+
+/* ---------- Footer ---------- */
+.footer { height: 511px; background: #000; color: #fff; font-family: var(--font-jaldi); font-size: 20px; }
+.footer__logo { position: absolute; left: 0.5px; top: 76px; width: 113px; height: 41.5px; }
+.footer__col { position: absolute; top: 77px; }
+.footer__col h4, .footer__social h4 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.footer__col ul { margin-top: 38px; }
+.footer__col li { line-height: 31.7px; }
+.footer__col--kaynaklar { left: 253px; }
+.footer__col--yardim { left: 722px; }
+.footer__col--sirket { left: 1197px; }
+.footer__col a:hover, .footer__legal a:hover, .footer__region:hover { text-decoration: underline; }
+.footer__social { position: absolute; left: 1513px; top: 77px; }
+.footer__social h4 { font-weight: 400; white-space: nowrap; }
+.social { position: absolute; top: 44px; display: block; }
+.social img { width: 100%; height: 100%; }
+.social--instagram { left: 0; top: 31px; width: 28.5px; height: 28px; }
+.social--youtube { left: 39px; top: 32.5px; width: 36.5px; height: 27px; }
+.social--x { left: 87px; top: 32px; width: 24px; height: 25px; }
+.footer__legal { position: absolute; left: 4px; top: 438px; display: flex; align-items: center; height: 38px; font-size: 20px; white-space: nowrap; }
+.footer__legal a, .footer__copy { padding: 0 9px; line-height: 38px; }
+.footer__copy { padding-left: 0; }
+.footer__legal a { border-left: 1px solid rgba(255,255,255,.85); }
+.footer__region { position: absolute; left: 1536px; top: 438px; height: 38px; display: flex; align-items: center; font-size: 20px; white-space: nowrap; }
+.footer__region img { width: 20px; height: 20px; margin-right: 12px; }
+
+/* Koleksiyon oku: başta "önceki" pasif (tasarımdaki soluk görünüm) */
+.carousel-btn--prev:not(.is-disabled) img { content: url("../images/arrow-circle-prev-active.png"); }
+.carousel-btn.is-disabled { cursor: default; }
