@@ -1,0 +1,97 @@
+/* ===== Üye Ol / Giriş Yap pencereleri =====
+   Ölçüler 1920px tasarım tuvaline göredir (scale.js sayfayı oranlar). */
+.auth {
+  position: fixed; left: 0; right: 0; bottom: 0; top: 163px; /* üst bar + header açık kalır */
+  z-index: 10; background: #fff;
+  display: none; justify-content: center; align-items: flex-start;
+  padding-top: 60px; overflow-y: auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.auth.is-open { display: flex; }
+
+.auth__panel {
+  position: relative; box-sizing: border-box;
+  width: 480px; min-height: 700px; padding: 40px 40px 34px;
+  background: #fff; border: 1px solid #9a9a9a; border-radius: 12px;
+  display: none; flex-direction: column;
+}
+.auth__panel.is-active { display: flex; }
+
+.auth__close {
+  position: absolute; top: 22px; right: 22px; width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.auth__close svg { width: 14px; height: 14px; stroke: #8a8a8a; stroke-width: 2; }
+.auth__close:hover svg { stroke: #000; }
+
+.auth__logo { align-self: center; width: 66px; height: auto; margin-bottom: 26px; }
+.auth__title { font-size: 20px; font-weight: 700; color: #000; margin-bottom: 8px; }
+.auth__sub { font-size: 13px; line-height: 1.35; color: #757575; margin-bottom: 20px; width: 260px; }
+
+.auth__field { margin-bottom: 14px; }
+.auth__label { display: block; font-size: 13px; font-weight: 700; color: #000; margin-bottom: 7px; }
+.auth__input-wrap { position: relative; }
+.auth__input {
+  box-sizing: border-box; width: 100%; height: 40px; padding: 0 14px;
+  border: 1px solid #c4c4c4; border-radius: 5px; background: #fff;
+  font: 13px Arial, Helvetica, sans-serif; color: #000; outline: none;
+}
+.auth__input::placeholder { color: #9a9a9a; }
+.auth__input:focus { border-color: #000; }
+.auth__input.is-error { border-color: #d43f21; }
+.auth__error { display: none; margin-top: 5px; font-size: 12px; color: #d43f21; }
+.auth__field.has-error .auth__error { display: block; }
+.auth__field.has-error .auth__input { border-color: #d43f21; }
+.auth__input--pw { padding-right: 44px; }
+.auth__eye {
+  position: absolute; right: 8px; top: 0; width: 32px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+.auth__eye svg { width: 18px; height: 18px; stroke: #6b6b6b; fill: none; stroke-width: 1.6; }
+
+.auth__main-btn {
+  align-self: center; width: 310px; height: 38px; margin-top: 8px;
+  background: #000; color: #fff; border-radius: 4px;
+  font: 700 13px Arial, Helvetica, sans-serif; cursor: pointer;
+}
+.auth__main-btn:hover { background: #333; }
+
+.auth__or { text-align: center; font-size: 11px; color: #9a9a9a; margin: 12px 0; }
+.auth__social {
+  box-sizing: border-box; width: 100%; height: 40px; margin-bottom: 10px;
+  border: 1px solid #c4c4c4; border-radius: 5px; background: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  font: 700 12px Arial, Helvetica, sans-serif; color: #000; cursor: pointer;
+}
+.auth__social:hover { background: #f5f5f5; }
+.auth__social svg { width: 18px; height: 18px; }
+
+.auth__switch { margin-top: auto; padding-top: 14px; text-align: center; font-size: 11px; color: #757575; }
+.auth__switch a { color: var(--blue, #0091FF); cursor: pointer; }
+.auth__switch a:hover { text-decoration: underline; }
+
+/* Giriş yap ekranı: alanlar biraz daha ferah */
+.auth__panel[data-view="login"] .auth__field { margin-bottom: 26px; }
+.auth__panel[data-view="login"] .auth__main-btn { margin-top: 18px; }
+
+/* Hesabın oluşturuldu ekranı */
+.auth__panel[data-view="success"] { align-items: center; justify-content: center; text-align: center; }
+.auth__check { width: 180px; height: 180px; border-radius: 50%; background: #b3d6ff; display: flex; align-items: center; justify-content: center; margin-bottom: 34px; }
+.auth__check svg { width: 100px; height: 100px; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.auth__panel[data-view="success"] .auth__title { margin-bottom: 14px; font-size: 18px; }
+.auth__panel[data-view="success"] .auth__sub { width: auto; margin-bottom: 30px; }
+.auth__panel[data-view="success"] .auth__main-btn { align-self: center; margin-top: 0; }
+.auth__panel[data-view="success"] .auth__logo { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
+
+/* Pencere açıkken sayfa içeriği gizlenir; sadece üst bar + header kalır */
+html.auth-open main { visibility: hidden; }
+html.auth-open .site-header, html.auth-open .site-header * { visibility: visible; }
+html.auth-open .hero__bg { visibility: hidden; }
+
+/* Pencere içindeki tüm yazılar: yalnızca Arial Regular (400) ve Arial Bold (700) */
+.auth, .auth *, .auth input, .auth button, .auth a {
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+}
+.auth__title, .auth__label, .auth__main-btn, .auth__social { font-weight: 700; }
+.auth__sub, .auth__input, .auth__input::placeholder, .auth__or, .auth__switch, .auth__switch a, .auth__error { font-weight: 400; }
